@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kolonializm w XIX wieku — Prezentacja ucznia</title>
+  <style>
+    body {font-family: Arial, sans-serif; background: #e8f5e9; color: #1b4332; margin: 0; padding: 0; position: relative;}
+    .slide {display: none; padding: 40px; text-align: center;}
+    h1, h2 {color: #2d6a4f;}
+    img {max-width: 80%; border-radius: 10px; margin-top: 20px;}
+    .buttons {position: fixed; bottom: 20px; width: 100%; display: flex; justify-content: center; gap: 20px;}
+    button {background: #40916c; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 8px; cursor: pointer;}
+    button:hover {background: #2d6a4f;}
+    .watermark {position: fixed; bottom: 10px; right: 15px; color: #2d6a4f; font-size: 13px; opacity: 0.8; font-style: italic;}
+
+    /* Login overlay */
+    .overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,35,21,0.85),rgba(10,50,36,0.85));display:flex;align-items:center;justify-content:center;z-index:50}
+    .card{background:#fff;border-radius:12px;padding:28px;width:360px;box-shadow:0 12px 30px rgba(3,10,8,0.4);text-align:left}
+    .card h2{margin:0 0 12px;color:#044d40}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    label{font-size:13px;color:#1b4332;margin-bottom:6px}
+    input[type="email"],input[type="password"]{padding:10px;border:1px solid #cfe8db;border-radius:8px;font-size:15px}
+    .login-btn{width:100%;background:#05695f;color:white;padding:10px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+    .login-btn:hover{background:#04584f}
+    .msg{font-size:13px;color:#b00020;margin-top:8px;min-height:18px}
+    .small{font-size:12px;color:#3b7a6a;margin-top:6px}
+
+    @media (max-width:420px){.card{width:92%}}
+  </style>
+</head>
+<body>
+
+  <!-- Login overlay: wymaga dokładnego dopasowania danych, inaczej nie przejdzie dalej -->
+  <div class="overlay" id="overlay">
+    <div class="card" role="dialog" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Zaloguj się do XSlides</h2>
+      <p class="small">Wprowadź e-mail i hasło, aby zobaczyć prezentację. (Symulacja logowania — dane są sprawdzane lokalnie)</p>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="np. admin@xslides.lfrx.ovh" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="pass">Hasło</label>
+        <input id="pass" type="password" placeholder="Twoje hasło" autocomplete="off">
+      </div>
+
+      <button class="login-btn" id="loginBtn">Zaloguj</button>
+      <div class="msg" id="msg"></div>
+      <div class="small">Profesjonalne — XSlides</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s1">
+    <h1>Kolonializm w XIX wieku</h1>
+    <p>Prezentacja przygotowana przez Krystian Pietrasa, ucznia klasy 7</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Africa_map_1914.svg/800px-Africa_map_1914.svg.png" alt="Mapa kolonii w Afryce">
+  </div>
+
+  <div class="slide" id="s2">
+    <h2>Co to jest kolonializm?</h2>
+    <p>Kolonializm to sytuacja, kiedy silne państwa zdobywały nowe ziemie i rządziły tam ludźmi. Robiły to, żeby mieć więcej bogactw i władzy.</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/FrenchTroopsMadagasgar.jpg/800px-FrenchTroopsMadagasgar.jpg" alt="Koloniści">
+  </div>
+
+  <div class="slide" id="s3">
+    <h2>Dlaczego powstał kolonializm?</h2>
+    <ul style="text-align:left; display:inline-block;">
+      <li>Chciano zdobyć <b>surowce</b> (np. złoto, kauczuk, ropa)</li>
+      <li>Szukano <b>nowych rynków zbytu</b></li>
+      <li>Rywalizacja między krajami Europy</li>
+      <li>Chęć pokazania „wyższości cywilizacji europejskiej”</li>
+    </ul>
+  </div>
+
+  <div class="slide" id="s4">
+    <h2>Nowy imperializm</h2>
+    <p>W XIX wieku kolonializm stał się silniejszy. Europejskie kraje zaczęły zajmować całą Afrykę i część Azji.</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Berlin_konf_1884.jpg/800px-Berlin_konf_1884.jpg" alt="Konferencja berlińska">
+  </div>
+
+  <div class="slide" id="s5">
+    <h2>Skutki kolonializmu</h2>
+    <ul style="text-align:left; display:inline-block;">
+      <li>Wykorzystywanie ludzi i zasobów w koloniach</li>
+      <li>Powstanie nowych granic, często sztucznych</li>
+      <li>Konflikty i bieda w krajach kolonizowanych</li>
+      <li>Rozprzestrzenienie się języków i kultury europejskiej</li>
+      <li>Budowa dróg, kolei i miast w koloniach</li>
+    </ul>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Slave_trade.jpg/800px-Slave_trade.jpg" alt="Handel niewolnikami">
+  </div>
+
+  <div class="slide" id="s6">
+    <h2>Podsumowanie</h2>
+    <p>Kolonializm w XIX wieku zmienił świat. Miał dobre i złe skutki, ale wiele narodów cierpiało przez zachłanność mocarstw.</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Africa_1914_map.jpg/800px-Africa_1914_map.jpg" alt="Afryka 1914">
+  </div>
+
+  <div class="slide" id="s7">
+    <h1>Dziękuję za uwagę!</h1>
+    <p>Prezentację przygotował Krystian Pietras</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Handshake_icon.svg/512px-Handshake_icon.svg.png" alt="Podziękowania" style="max-width:200px;">
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevSlide()">◀ Poprzedni</button>
+    <button onclick="nextSlide()">Następny ▶</button>
+  </div>
+
+  <div class="watermark">Powered by XSlides by Krystian P.</div>
+
+  <script>
+    let current = 1;
+    const correctEmail = 'admin@xslides.lfrx.ovh';
+    const correctPass = 'krystianmaj2012';
+
+    function showSlide(n){
+      document.querySelectorAll('.slide').forEach((s,i)=>{
+        s.style.display = (i+1===n)?'block':'none';
+      });
+    }
+    function nextSlide(){ if(current<7){ current++; showSlide(current);} }
+    function prevSlide(){ if(current>1){ current--; showSlide(current);} }
+
+    // Login handling
+    document.getElementById('loginBtn').addEventListener('click', attemptLogin);
+    document.getElementById('pass').addEventListener('keyup', function(e){ if(e.key === 'Enter') attemptLogin(); });
+    document.getElementById('email').addEventListener('keyup', function(e){ if(e.key === 'Enter') attemptLogin(); });
+
+    function attemptLogin(){
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('pass').value;
+      const msg = document.getElementById('msg');
+      if(email === correctEmail && pass === correctPass){
+        // success
+        document.getElementById('overlay').style.display = 'none';
+        showSlide(1);
+        current = 1;
+      } else {
+        msg.textContent = 'Błędny e-mail lub hasło. Spróbuj ponownie.';
+      }
+    }
+
+    // initially hide slides until login
+    document.querySelectorAll('.slide').forEach(s=>s.style.display='none');
+  </script>
+
+</body>
+</html>
