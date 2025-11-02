@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>XSlides - Profesjonalne Prezentacje</title>
+  <style>
+    body {margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#05695f,#2d6a4f);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;overflow:hidden;}
+    h1{font-size:48px;margin-bottom:10px;}
+    h2{font-size:28px;margin-top:20px;margin-bottom:15px;}
+    p{font-size:18px;margin-bottom:20px;max-width:600px;}
+    .btn{background:#fff;color:#05695f;font-weight:bold;padding:12px 28px;border:none;border-radius:8px;font-size:16px;margin:6px;cursor:pointer;transition:0.3s;}
+    .btn:hover{background:#e0f2f1;}
+    .countdown{margin-top:20px;font-size:20px;display:none;}
+    .feature{background:rgba(255,255,255,0.1);padding:20px;margin:10px;border-radius:10px;max-width:600px;}
+    .features-container{display:flex;flex-direction:column;align-items:center;margin-top:20px;}
+  </style>
+</head>
+<body>
+
+  <h1>Witamy w XSlides</h1>
+  <p id="intro">Twórz profesjonalne i atrakcyjne prezentacje w prosty sposób. XSlides to przyszłość cyfrowych prezentacji — intuicyjny interfejs, nowoczesne szablony i łatwe zarządzanie slajdami.</p>
+  <div class="features-container" id="features">
+    <div class="feature">🌟 Łatwe w użyciu narzędzie dla każdego</div>
+    <div class="feature">📊 Profesjonalne szablony i grafiki</div>
+    <div class="feature">⚡ Szybkie i responsywne działanie</div>
+  </div>
+
+  <div id="buttons">
+    <button class="btn" id="loginBtn">Zaloguj się</button>
+    <button class="btn" id="registerBtn">Rejestracja</button>
+  </div>
+
+  <p class="countdown" id="countdown">Startujemy za: <span id="timer"></span></p>
+  <p id="comingSoon" style="display:none; margin-top:20px; font-size:18px;">Już niedługo, XSlides nie jest jeszcze gotowe dla publiki.</p>
+
+  <script>
+    const countdownDate = new Date('2025-11-04T18:00:00').getTime();
+    const timerEl = document.getElementById('timer');
+    const countdownEl = document.getElementById('countdown');
+    const comingSoonEl = document.getElementById('comingSoon');
+    const introEl = document.getElementById('intro');
+    const buttonsEl = document.getElementById('buttons');
+    const featuresEl = document.getElementById('features');
+
+    function updateCountdown(){
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+
+      if(distance < 0){
+        timerEl.innerHTML = '0d 0h 0m 0s';
+        clearInterval(interval);
+        return;
+      }
+
+      const days = Math.floor(distance/(1000*60*60*24));
+      const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+      const seconds = Math.floor((distance%(1000*60))/1000);
+
+      timerEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    let interval;
+
+    function showComingSoon(){
+      introEl.style.display='none';
+      buttonsEl.style.display='none';
+      featuresEl.style.display='none';
+      comingSoonEl.style.display='block';
+      countdownEl.style.display='block';
+      updateCountdown();
+      interval = setInterval(updateCountdown,1000);
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', showComingSoon);
+    document.getElementById('registerBtn').addEventListener('click', function(){
+      showComingSoon();
+      alert('Rejestracja: Już niedługo!');
+    });
+  </script>
+
+</body>
+</html>
